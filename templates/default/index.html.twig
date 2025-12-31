@@ -1,0 +1,118 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Bibliothèque - Accueil{% endblock %}
+
+{% block body %}
+    <div class="text-center mb-5">
+        <h1 class="display-4">Bienvenue dans votre Bibliothèque</h1>
+        <p class="lead">Système de gestion des emprunts et retours de livres</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-book fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Livres</h5>
+                    <h2 class="text-primary">{{ totalLivres }}</h2>
+                    <p class="card-text">
+                        <span class="badge bg-success">{{ livresDisponibles }} disponibles</span><br>
+                        <span class="badge bg-warning">{{ livresEmpruntes }} empruntés</span>
+                    </p>
+                    <a href="{{ path('app_livre_index') }}" class="btn btn-primary">Voir les livres</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-user-edit fa-3x text-info mb-3"></i>
+                    <h5 class="card-title">Auteurs</h5>
+                    <h2 class="text-info">{{ totalAuteurs }}</h2>
+                    <p class="card-text">Auteurs enregistrés</p>
+                    <a href="{{ path('app_auteur_index') }}" class="btn btn-info">Voir les auteurs</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-users fa-3x text-success mb-3"></i>
+                    <h5 class="card-title">Utilisateurs</h5>
+                    <h2 class="text-success">{{ totalUtilisateurs }}</h2>
+                    <p class="card-text">Utilisateurs inscrits</p>
+                    <a href="{{ path('app_utilisateur_index') }}" class="btn btn-success">Voir les utilisateurs</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="fas fa-handshake fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title">Emprunts actifs</h5>
+                    <h2 class="text-warning">{{ empruntsActifs }}</h2>
+                    <p class="card-text">Livres actuellement empruntés</p>
+                    <a href="{{ path('app_emprunt_index') }}" class="btn btn-warning">Voir les emprunts</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-plus-circle me-2"></i>Actions rapides</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{{ path('app_livre_new') }}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Ajouter un livre
+                        </a>
+                        <a href="{{ path('app_auteur_new') }}" class="btn btn-info">
+                            <i class="fas fa-user-plus me-2"></i>Ajouter un auteur
+                        </a>
+                        <a href="{{ path('app_utilisateur_new') }}" class="btn btn-success">
+                            <i class="fas fa-user-plus me-2"></i>Ajouter un utilisateur
+                        </a>
+                        <a href="{{ path('app_emprunt_new') }}" class="btn btn-warning">
+                            <i class="fas fa-handshake me-2"></i>Nouvel emprunt
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-chart-bar me-2"></i>Statistiques</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <strong>Taux de disponibilité:</strong>
+                        {% if totalLivres > 0 %}
+                            {{ (livresDisponibles / totalLivres * 100)|round(1) }}%
+                        {% else %}
+                            0%
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Livres par auteur:</strong>
+                        {% if totalAuteurs > 0 %}
+                            {{ (totalLivres / totalAuteurs)|round(1) }} en moyenne
+                        {% else %}
+                            0
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Emprunts actifs:</strong> {{ empruntsActifs }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
